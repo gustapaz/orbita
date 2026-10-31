@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f1b" />
+    <title>Órbita — atlas de mundos imaginários</title>
+    <meta
+      name="description"
+      content="Entre em um observatório ficcional. Explore oito mundos em 3D, compare paisagens e crie seu caderno de descobertas."
+    />
+    <link rel="canonical" href="https://gustapaz.github.io/orbita/" />
+    <link rel="icon" href="/orbita/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Órbita — atlas de mundos imaginários" />
+    <meta
+      property="og:description"
+      content="Oito mundos. Infinitas maneiras de olhar."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://gustapaz.github.io/orbita/" />
+    <meta
+      property="og:image"
+      content="https://gustapaz.github.io/orbita/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#observatory">Pular para o observatório</a>
+    <header class="topbar">
+      <a class="brand" href="#iris" aria-label="Órbita, selecionar Íris"
+        ><span class="brand-mark">◉</span> órbita<span class="edition"
+          >ATLAS / 008</span
+        ></a
+      >
+      <p>UM PEQUENO DESVIO<br />PELO IMPOSSÍVEL</p>
+      <div class="top-actions">
+        <button id="journal-open">
+          Caderno <span id="visit-count">0/8</span></button
+        ><button id="about-open" aria-label="Sobre o atlas">?</button>
+      </div>
+    </header>
+    <main id="observatory" tabindex="-1">
+      <div class="observatory-head">
+        <p class="kicker"><span></span> SISTEMA AURORA · UNIVERSO FICCIONAL</p>
+        <button id="tour-open">Escolher uma expedição ↗</button>
+      </div>
+      <section class="observatory" aria-label="Exploração de mundos">
+        <div class="viewport">
+          <div class="crosshair top-left" aria-hidden="true"></div>
+          <div class="crosshair bottom-right" aria-hidden="true"></div>
+          <div class="orbit-caption">
+            <span>OBSERVATÓRIO PESSOAL</span>
+            <h1>Há mais de um<br />jeito de olhar.</h1>
+          </div>
+          <div
+            id="space"
+            role="img"
+            aria-label="Representação tridimensional de Íris"
+          >
+            <div class="fallback-orb" aria-hidden="true"></div>
+          </div>
+          <div class="coordinates" aria-hidden="true">
+            AURORA<br />SECTOR Ø—8<br />────────<br />IMAGINAÇÃO EM ÓRBITA
+          </div>
+          <div class="viewport-controls">
+            <div class="switcher" aria-label="Vista do observatório">
+              <button id="surface" aria-pressed="true">Planeta</button
+              ><button id="system" aria-pressed="false">Sistema</button>
+            </div>
+            <button id="pause" aria-pressed="false">Pausar rotação</button
+            ><button id="reset" aria-label="Recentrar câmera">↺</button>
+          </div>
+          <p id="scene-hint">
+            Arraste para mudar o ponto de vista. Use a lista abaixo para trocar
+            de mundo.
+          </p>
+        </div>
+        <article class="world-sheet" aria-live="polite">
+          <div class="sheet-header">
+            <p id="world-index">02 / 08</p>
+            <button id="favorite" aria-pressed="false">☆ Guardar</button>
+          </div>
+          <p id="world-alias">Onde a luz pousa</p>
+          <h2 id="world-name">Íris</h2>
+          <p id="world-type" class="world-type">MUNDO OCEÂNICO</p>
+          <p id="description">
+            Oceanos turquesa envolvem ilhas de cobre. As nuvens traçam espirais
+            lentas sobre um mar que nunca fica inteiramente escuro.
+          </p>
+          <dl class="measurements">
+            <div>
+              <dt>Raio relativo</dt>
+              <dd id="radius">1 × Íris</dd>
+            </div>
+            <div>
+              <dt>Volta à estrela</dt>
+              <dd id="year">365 dias</dd>
+            </div>
+            <div>
+              <dt>Temperatura inventada</dt>
+              <dd id="temp">18 °C</dd>
+            </div>
+            <div>
+              <dt>Luas imaginadas</dt>
+              <dd id="moons">2</dd>
+            </div>
+          </dl>
+          <div class="terrain">
+            <span>NA SUPERFÍCIE DA IDEIA</span>
+            <p id="terrain">Arquipélagos · mar fosforescente · nuvens altas</p>
+          </div>
+          <div class="sheet-actions">
+            <button class="accent-button" id="note-open">
+              Abrir ficha de bordo ↗</button
+            ><button id="compare-open">Comparar mundos</button>
+          </div>
+        </article>
+      </section>
+      <nav class="world-navigation" aria-label="Mundos do atlas">
+        <div class="rail-heading">
+          <p>ESCOLHA SEU PRÓXIMO HORIZONTE <span>↓</span></p>
+          <label class="search"
+            ><span class="sr-only">Buscar mundo</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Buscar mundo…"
+              maxlength="40"
+              autocomplete="off"
+            /><span aria-hidden="true">⌕</span></label
+          >
+        </div>
+        <ol id="world-list"></ol>
+        <p id="no-results" hidden>
+          Nenhum mundo com esse nome. Tente outra palavra.
+        </p>
+      </nav>
+      <div id="tour-banner" hidden>
+        <div>
+          <span>EXPEDIÇÃO EM ANDAMENTO</span>
+          <p id="tour-note"></p>
+        </div>
+        <button id="tour-next" class="accent-button">Próxima parada →</button
+        ><button id="tour-stop" aria-label="Encerrar expedição">×</button>
+      </div>
+      <p class="bottom-note">
+        Nem tudo precisa existir para despertar curiosidade.<span
+          >Modelos artísticos. Tamanhos e distâncias fora de escala.</span
+        >
+      </p>
+    </main>
+    <footer>
+      <span>UM ATLAS PARA EXPLORAR, NÃO PARA NAVEGAR NO CÉU.</span
+      ><a
+        href="https://github.com/gustapaz/orbita"
+        target="_blank"
+        rel="noreferrer"
+        >Gustavo Paz · código ↗</a
+      >
+    </footer>
+    <div class="toast" role="status" id="status" hidden></div>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-top">
+        <span>ARQUIVO AURORA</span
+        ><button id="modal-close" aria-label="Fechar janela">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
